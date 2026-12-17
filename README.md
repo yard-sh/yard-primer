@@ -237,14 +237,15 @@ Read the logs with `yard service logs --since 2h`.
 
 Nothing serves a draft release, and migrations apply themselves on deploy.
 
-To try a release before learners see it:
+To try a release before learners see it, give a sandbox a channel of its own
+(a second channel needs Pro):
 
+    yard channels create Preview
     yard sandbox create preview
-    yard sandbox pin                              hold the live site where it is
-    yard releases publish v1.1.0
-    yard sandbox pin v1.1.0 --sandbox preview
-    yard service open --sandbox preview           team-only URL
-    yard sandbox unpin                            go live
+    yard sandbox channel Preview --sandbox preview
+    yard releases publish v1.1.0 --channel Preview
+    yard service open --sandbox preview               team-only URL
+    yard channels deploy v1.1.0 --channel Production  go live
 
 A sandbox has its own database and its own simulated checkout. That makes it
 the place to buy Premium end to end without any money moving.
