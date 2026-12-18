@@ -245,7 +245,7 @@ To try a release before learners see it, give a sandbox a channel of its own
     yard sandbox channel Preview --sandbox preview
     yard releases publish v1.1.0 --channel Preview
     yard service open --sandbox preview                    team-only URL
-    yard channels set-current v1.1.0 --channel Production  go live
+    yard releases promote v1.1.0 --channel Production      go live
 
 A sandbox has its own database and its own simulated checkout. That makes it
 the place to buy Premium end to end without any money moving.
