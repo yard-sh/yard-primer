@@ -1,5 +1,5 @@
 // The pricing section is complete markup; this script fills it in from
-// window.yard.project.tiers so the page never carries a tier id or a price
+// window.yard.project.tiers so the page never carries a tier key or a price
 // of its own. Yard injects embed.js, which may land before or after this
 // file, so the script waits for it briefly rather than assuming an order.
 //
@@ -25,7 +25,7 @@
     if (ready()) return fill(window.yard.project);
     if (tries++ < 60) return setTimeout(wait, 100);
     // No project data (embed.js blocked, say): the button stays hidden
-    // rather than offer a checkout without a tier id.
+    // rather than offer a checkout without a tier key.
   }
 
   function money(cents) {
@@ -64,10 +64,10 @@
     setText(card, "[data-blurb]", tier.description);
     setFeatures(card, tier);
 
-    // The checkout needs this tier's id; without one embed.js would sell the
+    // The checkout needs this tier's key; without one embed.js would sell the
     // default tier, which is Free.
     var buy = card.querySelector("[data-buy]");
-    buy.dataset.tierId = tier.id;
+    buy.dataset.tier = tier.key;
     if (subscription) buy.dataset.interval = "monthly";
     buy.textContent = "Get " + tier.name;
 
@@ -75,7 +75,7 @@
     var trial = card.querySelector("[data-trial]");
     var hasTrial = tier.free_trial && tier.free_trial.enabled;
     if (hasTrial) {
-      trial.dataset.tierId = tier.id;
+      trial.dataset.tier = tier.key;
       trial.textContent = "Start a " + tier.free_trial.days + "-day trial";
     }
 

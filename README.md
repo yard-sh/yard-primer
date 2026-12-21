@@ -171,7 +171,7 @@ stay comfortable to read. The landing page sits in a wide centred column
 | Price | $0 | $20 a month |
 
 The landing page fills the pricing cards from `window.yard.project.tiers`, so
-it never hard-codes a tier id. The Premium button carries that tier's id, and
+it never hard-codes a tier key. The Premium button carries that tier's key, and
 a Premium holder sees "This is your plan" instead.
 
 After a purchase, the edge can report the old plan for up to a minute. The

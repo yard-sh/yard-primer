@@ -219,8 +219,8 @@
         </div>
 
         <!-- Complete markup: pricing.js only fills in names, prices and the
-             Premium tier's id from window.yard.project.tiers, so the page
-             never carries a tier id or a price of its own. -->
+             Premium tier's key from window.yard.project.tiers, so the page
+             never carries a tier key or a price of its own. -->
         <div class="plans" id="plans">
           <article class="plan" data-plan="free">
             <p class="plan__name" data-name>Free</p>
@@ -247,7 +247,7 @@
               <li>Cancel any time</li>
             </ul>
             <div class="plan__actions">
-              <!-- data-action buttons are wired by embed.js. The tier id is
+              <!-- data-action buttons are wired by embed.js. The tier key is
                    set by pricing.js; a checkout without one would buy the
                    default tier, which is Free. -->
               <button class="btn btn--primary btn--lg" type="button" data-action="checkout" data-buy hidden>Get Premium</button>
