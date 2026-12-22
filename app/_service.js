@@ -3,9 +3,9 @@
 // No ports, no listen(): Yard runs this as a fetch handler. Requests arrive
 // with the app path rooted at "/" and, for signed-in visitors, trusted
 // identity headers the edge verified:
-//   X-Yard-User-Id, X-Yard-Email, X-Yard-Entitlement, X-Yard-Tier,
-//   X-Yard-Tier-Key, X-Yard-Sandbox
-// Clients can never spoof these: the edge strips inbound X-Yard-* first, and
+//   Yard-User-Id, Yard-Email, Yard-Entitlement, Yard-Tier-Name,
+//   Yard-Tier-Key, Yard-Sandbox
+// Clients can never spoof these: the edge strips inbound Yard-* first, and
 // `yard dev` stamps the same headers locally from the persona you pick.
 //
 // The service is access=public, so anonymous visitors get in too, with no
@@ -18,7 +18,7 @@
 // every request, so this file only ever reads them.
 
 // The tier that unlocks Premium courses, matched by its key against
-// X-Yard-Tier-Key. The key survives renaming the tier in .yard/settings.json;
+// Yard-Tier-Key. The key survives renaming the tier in .yard/settings.json;
 // changing the key there means changing it here. PREMIUM_NAME is only what
 // the app calls the plan, so keep it in step with the tier's name.
 const PREMIUM_TIER = "premium";
@@ -72,7 +72,7 @@ export default {
           method: request.method,
           path: url.pathname,
           status: response.status,
-          user: shortId(request.headers.get("X-Yard-User-Id")),
+          user: shortId(request.headers.get("Yard-User-Id")),
           ms: Date.now() - started,
         });
         return response;
@@ -204,15 +204,15 @@ async function routeAdmin(request, env, me, seg) {
 
 // Nothing here touches the database: every answer is in the headers.
 function identify(headers) {
-  const userId = headers.get("X-Yard-User-Id") || "";
-  const entitlement = headers.get("X-Yard-Entitlement") || "none";
+  const userId = headers.get("Yard-User-Id") || "";
+  const entitlement = headers.get("Yard-Entitlement") || "none";
   return {
     signed_in: Boolean(userId),
     user_id: userId,
-    email: userId ? headers.get("X-Yard-Email") || "" : "",
+    email: userId ? headers.get("Yard-Email") || "" : "",
     entitlement: userId ? entitlement : "none",
-    tier: userId ? headers.get("X-Yard-Tier") || "" : "",
-    tier_key: userId ? headers.get("X-Yard-Tier-Key") || "" : "",
+    tier: userId ? headers.get("Yard-Tier-Name") || "" : "",
+    tier_key: userId ? headers.get("Yard-Tier-Key") || "" : "",
     plan: userId ? planOf(headers) : "free",
     // The whole role system. Yard sends "team" for every member of the team
     // that owns this project (and nobody else, since clients cannot forge the
@@ -228,10 +228,10 @@ function identify(headers) {
 // including a signed-in visitor with no purchase at all, is Free: nobody has
 // to "buy" the $0 tier to start learning.
 function planOf(headers) {
-  const entitlement = headers.get("X-Yard-Entitlement") || "none";
+  const entitlement = headers.get("Yard-Entitlement") || "none";
   if (entitlement === "team") return "premium";
   if (entitlement !== "active" && entitlement !== "trial") return "free";
-  return headers.get("X-Yard-Tier-Key") === PREMIUM_TIER ? "premium" : "free";
+  return headers.get("Yard-Tier-Key") === PREMIUM_TIER ? "premium" : "free";
 }
 
 function meView(me) {

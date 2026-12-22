@@ -3,7 +3,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers this page and every service of the project, so the app's
-// own api/me (which reads the trusted X-Yard-* headers) answers for here too:
+// own api/me (which reads the trusted Yard-* headers) answers for here too:
 //   app/api/me                       always 200: { signed_in, email, plan, is_admin, ... }
 //   __yard/auth/login?return=/app/   signs in and lands in the app
 //   __yard/auth/logout?return=/      ends the Primer session, back here

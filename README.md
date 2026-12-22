@@ -59,11 +59,11 @@ can browse the courses and read their syllabi. Signing in is only needed to
 read a section, save progress, or use the admin panel, and `_service.js`
 checks that on each of those routes.
 
-The edge sends trusted `X-Yard-*` headers whenever someone is signed in, and
+The edge sends trusted `Yard-*` headers whenever someone is signed in, and
 strips any a client tries to send. The landing page uses the same public
 endpoint (`app/api/courses`) to show the real courses.
 
-**Admins are the Yard team.** Yard sends `X-Yard-Entitlement: team` for every
+**Admins are the Yard team.** Yard sends `Yard-Entitlement: team` for every
 member of the team that owns the project, and nobody else can fake it. That
 header is the whole role system:
 
@@ -81,7 +81,7 @@ is_admin: Boolean(userId) && entitlement === "team",
 **The server is the paywall.** A course's `tier` is `free` or `premium`.
 
 - `planOf()` decides who counts as Premium: the team, or an `active` or
-  `trial` entitlement whose `X-Yard-Tier-Key` is `PREMIUM_TIER` (`premium`).
+  `trial` entitlement whose `Yard-Tier-Key` is `PREMIUM_TIER` (`premium`).
 - Anyone who is signed in counts as Free. Nobody has to "buy" the $0 tier.
 - A locked course still shows its syllabus, but its section bodies are never
   sent. The reader gets `403 premium_required`, and the app explains why.
