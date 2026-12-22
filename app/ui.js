@@ -288,7 +288,7 @@ export function showPlan() {
       "div",
       { class: "actions" },
       el("a", { class: "btn btn--primary", href: "../#pricing", text: `See ${me.premium_tier || "Premium"}` }),
-      me.authenticated ? null : signInLink("I already have it", "btn"),
+      me.signed_in ? null : signInLink("I already have it", "btn"),
       el("button", { class: "btn btn--flat", type: "button", onclick: closeSheet, text: "Not now" }),
     ),
   );

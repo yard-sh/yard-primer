@@ -27,11 +27,11 @@ function adminsOnly(ctx) {
         el("p", { class: "label", text: "Admin" }),
         el("h2", { text: "This part is for the project's team." }),
         el("p", {
-          text: me.authenticated
+          text: me.signed_in
             ? "Admins are the members of this project's Yard team. Ask the owner to invite you if you should be one."
             : "Sign in first. Admins are the members of this project's Yard team.",
         }),
-        me.authenticated ? el("a", { class: "btn", href: "#/", text: "Back to the courses" }) : signInLink(),
+        me.signed_in ? el("a", { class: "btn", href: "#/", text: "Back to the courses" }) : signInLink(),
       ),
     ),
   );

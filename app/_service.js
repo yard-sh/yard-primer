@@ -207,7 +207,7 @@ function identify(headers) {
   const userId = headers.get("X-Yard-User-Id") || "";
   const entitlement = headers.get("X-Yard-Entitlement") || "none";
   return {
-    authenticated: Boolean(userId),
+    signed_in: Boolean(userId),
     user_id: userId,
     email: userId ? headers.get("X-Yard-Email") || "" : "",
     entitlement: userId ? entitlement : "none",
@@ -239,7 +239,7 @@ function meView(me) {
 }
 
 function requireAdmin(me, path) {
-  if (!me.authenticated) {
+  if (!me.signed_in) {
     log("access.denied", { reason: "sign_in", path });
     throw new Refusal(401, "sign_in_required", "sign in first");
   }
@@ -256,7 +256,7 @@ function requireAdmin(me, path) {
 // Admins can read everything, since they are the ones writing it.
 function accessOf(course, me) {
   if (course.tier === "premium" && me.plan !== "premium" && !me.is_admin) return "premium";
-  if (!me.authenticated) return "sign_in";
+  if (!me.signed_in) return "sign_in";
   return "open";
 }
 
@@ -275,7 +275,7 @@ async function listCourses(env, me) {
 
   const mine = new Map();
   const status = new Map();
-  if (me.authenticated) {
+  if (me.signed_in) {
     const rows = await env.DB.prepare(
       "SELECT course_id, SUM(status = 'completed') AS completed, SUM(status = 'in_progress') AS in_progress," +
         " MAX(updated_at) AS last_at FROM progress WHERE user_id = ?1 GROUP BY course_id",
@@ -316,7 +316,7 @@ async function courseDetail(env, me, cid) {
     .all();
 
   const status = new Map();
-  if (me.authenticated) {
+  if (me.signed_in) {
     const rows = await env.DB.prepare("SELECT section_id, status FROM progress WHERE user_id = ?1 AND course_id = ?2")
       .bind(me.user_id, cid)
       .all();
@@ -330,7 +330,7 @@ async function courseDetail(env, me, cid) {
 
   // Titles only, never bodies: the syllabus is public, the lessons are not.
   return json({
-    course: courseView(course, me, me.authenticated ? summary : undefined),
+    course: courseView(course, me, me.signed_in ? summary : undefined),
     sections: results.map((s) => ({
       id: s.id,
       title: s.title,
@@ -353,7 +353,7 @@ function courseView(row, me, progress) {
     sections: row.sections,
     minutes: minutesFor(row.chars),
     access: accessOf(row, me),
-    progress: me.authenticated
+    progress: me.signed_in
       ? {
           completed: (progress && progress.completed) || 0,
           in_progress: (progress && progress.in_progress) || 0,
@@ -828,7 +828,7 @@ function changed(result) {
 
 /* --------------------------------------------------------------- logging */
 //
-// Read these back with `yard service logs` (add --since 2h). Every line
+// Read these back with `yard service logs` (add --window 2h). Every line
 // starts with [primer] and is one event, so it greps cleanly:
 //   yard service logs | grep 'progress.complete'
 //

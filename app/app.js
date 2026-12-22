@@ -131,10 +131,10 @@ function planLabel(me) {
 
 function renderHeader() {
   const me = state.me;
-  $("sign-in").hidden = me.authenticated;
-  $("account").hidden = !me.authenticated;
+  $("sign-in").hidden = me.signed_in;
+  $("account").hidden = !me.signed_in;
   $("nav-admin").hidden = !me.is_admin;
-  if (!me.authenticated) return;
+  if (!me.signed_in) return;
 
   $("account-initial").textContent = (me.email || "?").charAt(0).toUpperCase();
   $("account-plan").textContent = planLabel(me);
@@ -161,7 +161,7 @@ async function refreshMe() {
   }
   const now = state.me;
   const changed =
-    before.plan !== now.plan || before.is_admin !== now.is_admin || before.authenticated !== now.authenticated;
+    before.plan !== now.plan || before.is_admin !== now.is_admin || before.signed_in !== now.signed_in;
   if (!changed) return;
   if (now.plan === "premium" && before.plan !== "premium") toast(`${now.premium_tier} is on. Every course is open.`);
   else toast("Your access changed.");
@@ -241,7 +241,7 @@ async function main() {
     after = sessionStorage.getItem("primer.after");
     sessionStorage.removeItem("primer.after");
   } catch {}
-  if (state.me.authenticated && after && /^#\/[a-z0-9/-]*$/.test(after) && !location.hash) {
+  if (state.me.signed_in && after && /^#\/[a-z0-9/-]*$/.test(after) && !location.hash) {
     history.replaceState(null, "", after);
     currentHash = after;
   }

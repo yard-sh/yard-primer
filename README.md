@@ -227,7 +227,7 @@ The events are:
 - `section.create`, `section.update`, `section.delete`, `section.reorder`
 
 Emails and section text are never logged. User ids are cut to 8 characters.
-Read the logs with `yard service logs --since 2h`.
+Read the logs with `yard service logs --window 2h`.
 
 ## Shipping
 

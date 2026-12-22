@@ -58,7 +58,7 @@ export async function renderCatalog(ctx) {
     { class: "intro" },
     el("h1", { text: "Courses" }),
     el("p", {
-      text: me.authenticated
+      text: me.signed_in
         ? "Short courses in the sciences, a few sections each. Your progress is saved as you go."
         : "Short courses in the sciences, a few sections each. Browse freely, then sign in to start one and your progress is saved as you go.",
     }),
@@ -291,7 +291,7 @@ export async function renderCourse(ctx, id) {
             "div",
             { class: "actions" },
             el("a", { class: "btn btn--primary", href: "../#pricing", text: `Get ${me.premium_tier}` }),
-            me.authenticated ? null : signInLink("I already have it", "btn"),
+            me.signed_in ? null : signInLink("I already have it", "btn"),
           ),
         )
       : null;
@@ -306,7 +306,7 @@ export async function renderCourse(ctx, id) {
     : null;
 
   const progress =
-    me.authenticated && sections.length && course.access === "open"
+    me.signed_in && sections.length && course.access === "open"
       ? el(
           "div",
           { class: "course-head__progress" },
@@ -337,7 +337,7 @@ export async function renderCourse(ctx, id) {
     ),
   );
 
-  const current = me.authenticated && course.access === "open" && started && target ? target.id : null;
+  const current = me.signed_in && course.access === "open" && started && target ? target.id : null;
 
   ctx.show(
     el(
@@ -362,7 +362,7 @@ export async function renderCourse(ctx, id) {
               sectionList(course, sections, {
                 current,
                 locked: course.access === "premium",
-                signedIn: me.authenticated,
+                signedIn: me.signed_in,
               }),
             )
           : null,

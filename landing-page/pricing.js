@@ -123,11 +123,11 @@
   // Free is the default tier; Premium is the other one.
   function fill(project) {
     var tiers = project.tiers.slice().sort(function (a, b) {
-      return (a.sort_order || 0) - (b.sort_order || 0);
+      return (a.position || 0) - (b.position || 0);
     });
     var free =
       tiers.find(function (t) {
-        return t.is_default;
+        return t.default;
       }) ||
       tiers.find(function (t) {
         return t.price_cents === 0;

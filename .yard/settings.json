@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "project_slug": "primer",
   "ignore_files": [],
   "services": [
@@ -22,7 +22,7 @@
         "key": "free",
         "name": "Free",
         "price_cents": 0,
-        "is_default": true,
+        "default": true,
         "pricing_model": "one_time",
         "description": "Every free course, with your progress saved",
         "features": [
